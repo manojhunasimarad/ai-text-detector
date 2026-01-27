@@ -1,0 +1,4 @@
+question_id,answer_text,source
+1,"Machine learning is a field of study where systems learn patterns from data instead of being explicitly programmed.",human
+2,"Overfitting occurs when a model performs well on training data but fails to generalize to unseen data.",human
+3,"The bias-variance tradeoff describes the balance between model simplicity and flexibility.",human

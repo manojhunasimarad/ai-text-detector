@@ -1,0 +1,31 @@
+question_id,question_text
+1,What is machine learning?
+2,What is overfitting in machine learning?
+3,Explain the bias-variance tradeoff.
+4,What is the difference between supervised and unsupervised learning?
+5,What is logistic regression used for?
+6,Explain the concept of training and testing data.
+7,What is feature scaling and why is it important?
+8,What is cross-validation?
+9,What is underfitting?
+10,What is the difference between classification and regression?
+11,What is data preprocessing?
+12,Why is data cleaning important in data science?
+13,What is the mean and standard deviation?
+14,What is correlation?
+15,What is exploratory data analysis (EDA)?
+16,What is a confusion matrix?
+17,Explain precision and recall.
+18,What is F1-score?
+19,What is class imbalance?
+20,Why is data quality important for machine learning models?
+21,What is artificial intelligence?
+22,What is deep learning?
+23,What is a neural network?
+24,What is an activation function?
+25,What is natural language processing?
+26,What is tokenization in NLP?
+27,What is an embedding?
+28,What is a transformer model?
+29,What is attention mechanism?
+30,What is retrieval-augmented generation (RAG)?
