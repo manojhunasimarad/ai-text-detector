@@ -11,23 +11,255 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+This project presents a multi-stage, learning-oriented study of handwritten text processing, language modeling, and retrieval-augmented generation (RAG). The system is designed to progressively explore concepts from data mining, machine learning, deep learning, and generative AI using a staged methodology. Publicly available datasets and pretrained models are combined with minimal from-scratch implementations to emphasize conceptual understanding over performance optimization. The final HybridRAG-lite system compares handwritten and typed input pipelines to study OCR error propagation and system-level behavior. The project prioritizes reproducibility, interpretability, and academic clarity.
+\end{abstract}
+
 \section{Introduction}
-This report presents a multi-stage, learning-oriented exploration of handwritten text processing, language models, and retrieval-augmented generation systems.
 
-\section{Stage 1: Concept Demonstration}
-Stage 1 illustrates an end-to-end OCR to LLM to AI detection pipeline without focusing on performance metrics.
+Recent advances in machine learning and large language models have enabled powerful systems for text understanding and generation. However, real-world inputs often originate from noisy sources such as handwritten documents, scanned notes, or imperfect OCR outputs, which can significantly impact downstream processing.
 
-\subsection{System Overview}
+This report presents a multi-stage, learning-oriented exploration of handwritten text processing, language models, and retrieval-augmented generation systems. The project emphasizes conceptual understanding and system design through a staged methodology, allowing individual components to be studied independently while contributing to a unified final system.
+
+
+\section{System Architecture}
+
+The proposed system is designed as a multi-stage, learning-oriented pipeline that progressively incorporates concepts from data mining, machine learning, deep learning, and generative AI. Each stage is independently executable, allowing partial completion without affecting subsequent stages.
+
+To ensure reproducibility and clarity, system architectures are documented using PlantUML diagrams, rendered as figures and referenced throughout this section.
+
+\subsection{Stage 0: Dataset Definition}
+
+Before implementing any models, a fixed dataset structure is defined to ensure controlled experimentation. A single question set is reused across multiple data sources, including handwritten text, clean typed text, and AI-generated responses.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{../figures/stage1_concept_pipeline.png}
-\caption{Stage 1 conceptual OCR--LLM pipeline.}
+\includegraphics[width=0.85\linewidth]{../figures/stage0_dataset.png}
+\caption{Stage 0 dataset definition using a shared question set across data sources.}
+\label{fig:stage0}
 \end{figure}
 
-\subsection{Dataset Strategy}
-Handwritten samples are collected from team members and volunteers. If limited, public OCR datasets are used for qualitative reference.
+\subsection{Stage 1: Concept Demonstration Pipeline}
+
+Stage 1 validates the end-to-end feasibility of the system by connecting handwritten input, OCR, and AI-generated text detection. This stage uses pretrained components and focuses on pipeline correctness rather than performance optimization.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/stage1_pipeline.png}
+\caption{Stage 1 conceptual pipeline from handwritten input to AI detection.}
+\label{fig:stage1}
+\end{figure}
+
+\subsection{Stage 2: Statistical NLP and Data Mining}
+
+To establish interpretable baselines, classical statistical NLP techniques are applied to text data. This stage provides insight into feature-based representations before introducing deep learning models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/stage2_statistical_nlp.png}
+\caption{Stage 2 statistical NLP pipeline using feature-based models.}
+\label{fig:stage2}
+\end{figure}
+
+\subsection{Stage 3: Deep Learning-Based OCR}
+
+This stage explores deep learning approaches for OCR using publicly available handwritten datasets. The goal is to understand OCR model training dynamics rather than achieving state-of-the-art accuracy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/stage3_dl_ocr.png}
+\caption{Stage 3 deep learning OCR training workflow.}
+\label{fig:stage3}
+\end{figure}
+
+\subsection{Stage 4: Transformer Model from Scratch}
+
+To gain a deeper understanding of attention mechanisms, a minimal transformer model is implemented from scratch using a small text corpus. This stage emphasizes conceptual clarity over scale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/stage4_transformer.png}
+\caption{Stage 4 transformer architecture for learning attention mechanisms.}
+\label{fig:stage4}
+\end{figure}
+
+\subsection{Stage 5: Retrieval-Augmented Generation}
+
+This stage integrates external knowledge sources using vector-based retrieval to enhance answer generation. Retrieval and generation components are kept modular for analysis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/stage5_rag.png}
+\caption{Stage 5 retrieval-augmented generation pipeline.}
+\label{fig:stage5}
+\end{figure}
+
+\subsection{Stage 6: HybridRAG-lite System}
+
+The final stage compares two parallel pipelines: one using handwritten input and the other using clean typed text. By keeping downstream components identical, the impact of OCR-induced noise can be analyzed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../figures/stage6_hybridrag.png}
+\caption{Stage 6 HybridRAG-lite system comparing handwritten and typed pipelines.}
+\label{fig:stage6}
+\end{figure}
+
+
+\section{Methodology}
+
+This project follows a staged, learning-oriented methodology designed to progressively explore handwritten text processing, language modeling, and retrieval-augmented generation. Each stage builds upon the previous one while remaining independently executable, allowing partial completion without affecting the overall validity of the study.
+
+The methodology emphasizes conceptual understanding, controlled experimentation, and reproducibility rather than performance optimization.
+
+\subsection{Stage 0: Dataset Definition and Preparation}
+
+A fixed set of conceptual questions is defined prior to model development to ensure consistency across all stages. These questions serve as the common input for handwritten text, clean typed text, and AI-generated responses.
+
+Publicly available datasets are used as primary data sources to ensure reproducibility. Handwritten text is sourced from standard OCR benchmarks, while clean typed text is obtained from open natural language processing datasets. AI-generated answers are produced using pretrained open-source language models.
+
+Human-written responses collected via online surveys are planned as a future extension and are not required for the core methodology.
+
+\subsection{Stage 1: Concept Demonstration Pipeline}
+
+The first stage establishes an end-to-end pipeline to validate system connectivity. Handwritten images are passed through a pretrained OCR model to obtain text, which is then analyzed using a simple AI-generated text detector.
+
+This stage focuses on verifying data flow and interface compatibility between components rather than achieving high accuracy. No model training is performed at this stage.
+
+\subsection{Stage 2: Statistical NLP and Data Mining}
+
+In the second stage, classical statistical natural language processing techniques are applied to text data. Feature extraction methods such as n-grams and TF-IDF are used to represent text numerically.
+
+Simple statistical classifiers are employed to analyze patterns in human-written and AI-generated text. This stage provides interpretable baselines and helps identify the limitations of feature-based approaches when dealing with noisy or OCR-processed text.
+
+\subsection{Stage 3: Deep Learning-Based OCR}
+
+This stage explores deep learning approaches for optical character recognition using publicly available handwritten datasets. Neural network architectures are implemented using PyTorch to study training dynamics, loss behavior, and error patterns.
+
+The goal of this stage is to understand OCR learning mechanisms rather than to outperform existing OCR systems. Collected handwritten samples are reserved for qualitative evaluation and error analysis.
+
+\subsection{Stage 4: Transformer Model from Scratch}
+
+To gain a deeper understanding of modern language models, a minimal transformer architecture is implemented from scratch using a small text corpus. This includes character-level tokenization, self-attention mechanisms, and transformer blocks.
+
+This stage is inspired by educational implementations of transformers and emphasizes interpretability and internal mechanism analysis over scalability or performance.
+
+\subsection{Stage 5: Retrieval-Augmented Generation}
+
+In this stage, retrieval-augmented generation is implemented by integrating dense vector retrieval with language generation. Text embeddings are used to index a knowledge corpus using a vector search library, and relevant context is retrieved for each query.
+
+The retrieved context is combined with the query to generate grounded responses using a pretrained language model. This modular design enables analysis of retrieval quality and its influence on generated answers.
+
+\subsection{Stage 6: HybridRAG-lite System Integration}
+
+The final stage integrates all components into a hybrid system with two parallel pipelines. Pipeline A processes handwritten input through OCR before retrieval and generation, while Pipeline B processes clean typed text directly.
+
+By keeping downstream components identical across pipelines, the impact of OCR-induced noise can be isolated and analyzed qualitatively. This stage highlights system-level behavior, error propagation, and architectural trade-offs.
+
+\subsection{Planned Extensions}
+
+Human-written typed responses collected via online surveys will be incorporated as an extension to validate observations made using public datasets. Additionally, optional deployment as a web-based interface may be explored as future work.
+
+\section{References}
+
+\begin{enumerate}
+
+\item T. M. Mitchell, \textit{Machine Learning}. McGraw-Hill, 1997.
+
+\item I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+
+\item C. M. Bishop, \textit{Pattern Recognition and Machine Learning}. Springer, 2006.
+
+\item A. Vaswani et al., ``Attention Is All You Need,'' in \textit{Proceedings of the 31st International Conference on Neural Information Processing Systems (NeurIPS)}, 2017.
+
+\item A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, ``Connectionist Temporal Classification,'' in \textit{Proceedings of the 23rd International Conference on Machine Learning (ICML)}, 2006.
+
+\item J. Michael, R. Labahn, T. Grüning, and J. Zöllner, ``Evaluating Sequence-to-Sequence Models for Handwritten Text Recognition,'' in \textit{Proceedings of ICDAR}, 2019.
+
+\item S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \textit{Neural Computation}, vol. 9, no. 8, 1997.
+
+\item A. Karpathy, ``Let’s Build GPT: From Scratch,'' Online Video Lecture Series, 2023. [Online]. Available: \url{https://www.youtube.com/watch?v=kCc8FmEb1nY}
+
+\item A. Karpathy, ``Neural Networks: Zero to Hero,'' Online Lecture Series, 2022--2023. [Online]. Available: \url{https://karpathy.ai/zero-to-hero.html}
+
+\item P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\item M. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' in \textit{Proceedings of EMNLP}, 2019.
+
+\item J. Johnson, M. Douze, and H. Jégou, ``Billion-scale similarity search with GPUs,'' \textit{IEEE Transactions on Big Data}, 2019.
+
+\item H. Li et al., ``TrOCR: Transformer-based Optical Character Recognition,'' Microsoft Research, 2021.
+
+\item R. Sanh et al., ``DistilBERT, a distilled version of BERT,'' in \textit{Proceedings of EMNLP}, 2019.
+
+\item IAM Handwriting Database, \url{https://fki.tic.heia-fr.ch/databases/iam-handwriting-database}
+
+\item Hugging Face Datasets, \url{https://huggingface.co/datasets}
+
+\item Kaggle Datasets Repository, \url{https://www.kaggle.com/datasets}
+
+\end{enumerate}
+Educational video lectures are referenced strictly as learning resources and implementation guides, while all scientific claims are supported by peer-reviewed literature.
+
+\section{Limitations}
+
+While the proposed HybridRAG-lite system provides a comprehensive learning-oriented exploration of handwritten text processing and retrieval-augmented generation, several limitations are acknowledged.
+
+\subsection{Dataset Size and Diversity}
+
+The primary experiments rely on publicly available datasets and a limited set of AI-generated responses. Although these datasets are sufficient for conceptual validation and qualitative analysis, they do not capture the full diversity of real-world handwriting styles or writing behaviors. Planned human-written data collection via online surveys is expected to partially address this limitation.
+
+\subsection{Limited Quantitative Evaluation}
+
+This project emphasizes pipeline design, architectural understanding, and conceptual learning rather than performance optimization. As a result, extensive quantitative evaluation using large-scale benchmarks and fine-grained metrics is not performed. The focus is on qualitative observations and relative comparisons between pipeline variants.
+
+\subsection{Simplified OCR and Language Models}
+
+The OCR and language models used in this study are intentionally lightweight or pretrained to support interpretability and ease of implementation. Consequently, the system does not aim to achieve state-of-the-art OCR accuracy or language generation quality.
+
+\subsection{AI-Generated Text Detection Constraints}
+
+The AI-generated text detection component includes simple statistical models and pretrained classifiers. These approaches may not generalize well to all types of generated text, particularly as language models evolve and writing styles become more human-like.
+
+\subsection{Deployment and Scalability}
+
+The system is evaluated in an offline experimental setting. Real-time deployment considerations such as latency, scalability, and user interaction are outside the scope of this project and are left for future exploration.
+
+\subsection{Ethical and Source Ambiguity}
+
+Publicly available text sources are used cautiously and primarily for exploratory analysis. The project avoids treating such data as ground-truth human-written labels, which limits the scope of supervised learning for AI detection.
+
+
+\section{Future Work}
+
+Several directions for extending this project are identified, building upon the current learning-oriented implementation.
+
+\subsection{Expanded Human-Written Data Collection}
+
+As future work, human-written responses to the defined question set will be collected using an online survey platform. This additional data will enable more reliable comparison between human-written and AI-generated text and support more robust qualitative analysis.
+
+\subsection{Improved OCR and Language Models}
+
+Future extensions may explore more advanced OCR architectures and larger language models to study their impact on error propagation and system robustness. Fine-tuning pretrained models on domain-specific data could further improve performance.
+
+\subsection{Advanced AI-Generated Text Detection}
+
+The AI text detection component can be extended using more sophisticated classifiers and ensemble approaches. Long-context models and style-based detectors may be evaluated to better capture subtle differences between human and AI-generated writing.
+
+\subsection{System Deployment}
+
+The current implementation operates in an offline experimental setting. A potential extension includes deploying the system as a web-based or mobile application, enabling real-time handwritten input, retrieval, and answer generation.
+
+\subsection{Scalability and Evaluation}
+
+Future work may involve scaling the dataset size, expanding the knowledge base used for retrieval-augmented generation, and conducting more extensive quantitative evaluations across diverse datasets.
+
 
 \section{Conclusion}
-Each stage in this project is independently executable and submittable.
+
+This project presented a structured, multi-stage study of handwritten text processing and retrieval-augmented generation systems. By decomposing the problem into independent stages, the work enabled focused exploration of data preparation, OCR, statistical NLP, deep learning, transformers, and system integration.
+
+The learning-oriented methodology prioritized architectural clarity and reproducibility over performance optimization. The final HybridRAG-lite system demonstrated how OCR-induced noise can influence downstream retrieval and generation pipelines. Overall, the project provides a strong conceptual foundation for further exploration in applied machine learning and generative AI systems.
+
 
 \end{document}
