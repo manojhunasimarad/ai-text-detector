@@ -1,0 +1,16 @@
+@startuml
+title Stage 4: Transformer from Scratch
+
+rectangle "Text Corpus"
+rectangle "Tokenizer"
+rectangle "Embedding Layer"
+rectangle "Self-Attention"
+rectangle "Transformer Blocks"
+rectangle "Text Output"
+
+"Text Corpus" --> "Tokenizer"
+"Tokenizer" --> "Embedding Layer"
+"Embedding Layer" --> "Self-Attention"
+"Self-Attention" --> "Transformer Blocks"
+"Transformer Blocks" --> "Text Output"
+@enduml

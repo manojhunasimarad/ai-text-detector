@@ -1,0 +1,12 @@
+@startuml
+title Stage 0: Dataset Definition
+
+rectangle "Question Set\n(30 Questions)" as Q
+rectangle "Public Handwritten\nDataset (IAM)" as H
+rectangle "Clean Text\nDatasets" as T
+rectangle "AI-generated\nText" as A
+
+Q --> H
+Q --> T
+Q --> A
+@enduml

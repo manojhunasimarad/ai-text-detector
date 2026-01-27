@@ -1,0 +1,14 @@
+@startuml
+title Stage 2: Statistical NLP Pipeline
+
+rectangle "Text Dataset"
+rectangle "Preprocessing"
+rectangle "TF-IDF / N-grams"
+rectangle "Statistical Classifier"
+rectangle "Analysis"
+
+"Text Dataset" --> "Preprocessing"
+"Preprocessing" --> "TF-IDF / N-grams"
+"TF-IDF / N-grams" --> "Statistical Classifier"
+"Statistical Classifier" --> "Analysis"
+@enduml

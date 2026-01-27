@@ -3,10 +3,10 @@ title Stage 1: Concept Demonstration Pipeline
 
 rectangle "Handwritten Image"
 rectangle "OCR (Pretrained)"
-rectangle "Lightweight LLM"
+rectangle "Text"
 rectangle "AI vs Human Detector"
 
 "Handwritten Image" --> "OCR (Pretrained)"
-"OCR (Pretrained)" --> "Lightweight LLM"
-"Lightweight LLM" --> "AI vs Human Detector"
+"OCR (Pretrained)" --> "Text"
+"Text" --> "AI vs Human Detector"
 @enduml

@@ -1,0 +1,14 @@
+@startuml
+title Stage 3: Deep Learning OCR
+
+rectangle "Handwritten Dataset\n(IAM / Kaggle)"
+rectangle "Data Loader"
+rectangle "OCR Model\n(CNN / Transformer)"
+rectangle "Loss Function"
+rectangle "Trained OCR Model"
+
+"Handwritten Dataset\n(IAM / Kaggle)" --> "Data Loader"
+"Data Loader" --> "OCR Model\n(CNN / Transformer)"
+"OCR Model\n(CNN / Transformer)" --> "Loss Function"
+"Loss Function" --> "Trained OCR Model"
+@enduml

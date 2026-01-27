@@ -1,0 +1,17 @@
+@startuml
+title Stage 5: Retrieval-Augmented Generation
+
+rectangle "User Query"
+rectangle "Embedding Model"
+rectangle "Vector Index\n(FAISS)"
+rectangle "Retrieved Context"
+rectangle "LLM"
+rectangle "Answer"
+
+"User Query" --> "Embedding Model"
+"Embedding Model" --> "Vector Index\n(FAISS)"
+"Vector Index\n(FAISS)" --> "Retrieved Context"
+"Retrieved Context" --> "LLM"
+"User Query" --> "LLM"
+"LLM" --> "Answer"
+@enduml

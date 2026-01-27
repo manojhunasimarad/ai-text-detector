@@ -1,0 +1,24 @@
+@startuml
+title Stage 6: HybridRAG-lite System
+
+package "Pipeline A (Handwritten)" {
+  rectangle "Handwritten Image"
+  rectangle "OCR"
+  rectangle "RAG"
+  rectangle "AI Detector"
+
+  "Handwritten Image" --> "OCR" --> "RAG" --> "AI Detector"
+}
+
+package "Pipeline B (Typed)" {
+  rectangle "Typed Text"
+  rectangle "RAG"
+  rectangle "AI Detector"
+
+  "Typed Text" --> "RAG" --> "AI Detector"
+}
+
+rectangle "Shared Knowledge Base"
+
+"Shared Knowledge Base" --> "RAG"
+@enduml
