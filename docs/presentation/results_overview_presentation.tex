@@ -1,0 +1,154 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{AI Generated Text Detector}
+\subtitle{Metadata-Verified Project Demonstration}
+\author{Group 4 \\ Manoj Hunasimarad, Abhijeet Manale, Mallesh Aditya, Tharun Kumar}
+\institute{Mini Project}
+\date{January 2026}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Roadmap}
+\begin{itemize}
+    \item Problem and objective
+    \item Verified datasets and model artifacts
+    \item Source-code mapping (which dataset used where)
+    \item Current app voting logic
+    \item Reported metrics (not re-run in this audit)
+    \item Demo screenshot guidance
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Problem Context}
+\begin{itemize}
+    \item LLM-generated text is fluent and difficult to detect manually.
+    \item This project targets binary classification: Human (0) vs AI (1).
+    \item Goal: balance accuracy and practical deployment cost.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Verified Dataset Metadata (Local CSV Files)}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{File} & \textbf{Rows} & \textbf{Human (0)} & \textbf{AI (1)} \\
+\midrule
+dataset\_2.csv & 20000 & 12079 & 7921 \\
+dataset\_3.csv & 20000 & 11945 & 8055 \\
+dataset\_4.csv & 20000 & 12026 & 7974 \\
+dataset\_5.csv & 20000 & 12050 & 7950 \\
+test\_dataset.csv & 5000 & 3000 & 2000 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Source Code to Dataset Mapping}
+\begin{itemize}
+    \item SVM training notebook uses \texttt{dataset\_2.csv}
+    \item XGBoost training notebook uses \texttt{dataset\_3.csv}
+    \item BERT fine-tuning notebook currently points to external Colab path:
+    \item \texttt{/content/drive/MyDrive/dataset/sub\_dataset\_50k\_60\_40.csv}
+    \item For full local reproducibility, BERT notebook should be switched to local \texttt{datasets/} files.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Verified Model Artifact Metadata}
+\begin{itemize}
+    \item SVM pickle: \texttt{SVC}, linear kernel, probability enabled
+    \item SVM vectorizer: \texttt{max\_features=5000}, vocabulary size 5000
+    \item XGBoost pickle: \texttt{n\_estimators=100}, \texttt{max\_depth=6}, \texttt{learning\_rate=0.1}
+    \item XGBoost vectorizer: \texttt{max\_features=5000}, vocabulary size 5000
+    \item BERT and BERT\_2 configs: \texttt{BertForSequenceClassification}, hidden size 768, 12 layers
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Current Application Logic (Verified from app.py)}
+\begin{itemize}
+    \item App uses \textbf{4 models}: SVM + XGBoost + BERT1 + BERT2.
+    \item Per-model probabilities are thresholded at 0.70 to obtain binary votes.
+    \item Final sentence label uses strict voting:
+\end{itemize}
+
+\[
+\text{final\_pred} = \mathbb{1}[\text{votes} > 3]
+\]
+
+\begin{itemize}
+    \item This means only 4/4 agreement gives AI label.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Reported Metrics in Existing Files (Not Re-run Here)}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+TF-IDF + SVM & 0.988 & 0.994 & 0.976 & 0.985 \\
+TF-IDF + XGBoost & 0.978 & 0.984 & 0.958 & 0.971 \\
+Fine-tuned BERT & \textgreater{}0.99 & - & - & - \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+\small Source: values reported in current project PPT/DOCX; not recomputed in this static audit.
+\end{frame}
+
+\begin{frame}{Reproducibility Note}
+\begin{itemize}
+    \item sklearn pickle warning observed: artifacts saved with 1.6.1, current environment is 1.8.0.
+    \item This may cause small differences if metrics are re-run now.
+    \item For strict reproducibility, use original training environment versions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Which Screenshot to Keep in LaTeX Folder}
+Keep one screenshot file in the same folder as this \texttt{.tex} file, for example:
+
+\begin{itemize}
+    \item \texttt{app_demo.png}
+\end{itemize}
+
+Recommended screenshot content:
+\begin{itemize}
+    \item input paragraph
+    \item highlighted output
+    \item sentence-wise model scores and final label
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Image Insert Block}
+\small
+\begin{verbatim}
+\begin{frame}{Live Demo Snapshot}
+\centering
+\includegraphics[width=0.92\linewidth]{app_demo.png}
+\end{frame}
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+    \item Dataset/model/app metadata have been verified from current source files.
+    \item Current deployment logic differs from old 3-model soft voting; it is now 4-model strict voting.
+    \item Reported accuracy numbers are retained as reported until full benchmark re-run is completed.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+{\LARGE Thank You}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,162 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{float}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+\title{\textbf{Mini Project Report on\\Detection of AI-Generated Text Using Classical and Deep Learning Approaches}}
+\author{
+\textbf{Group 4}\\
+Manoj Hunasimarad\\
+Abhijeet Manale\\
+Mallesh Aditya\\
+Tharun Kumar
+}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report documents a source-consistent overview of an AI-generated text detection project using classical and transformer-based models. The implementation artifacts in the current workspace include TF-IDF + SVM, TF-IDF + XGBoost, and two BERT sequence-classification models used in a Streamlit application. This document separates \textit{verified metadata} (checked directly from datasets, source files, and model/config artifacts) from \textit{reported performance numbers} found in existing presentation/report files, to avoid unverified claims.
+\end{abstract}
+
+\section{Introduction}
+
+Large language models can generate fluent text that is often difficult to distinguish from human writing. Reliable AI-text detection is therefore important for academic integrity, misinformation control, and digital trust.
+
+\subsection{Problem Statement}
+
+The project objective is binary text classification (human vs AI-generated) and practical deployment through an interactive sentence-level detector.
+
+\section{State-of-the-Art Models}
+
+Relevant model families include:
+\begin{itemize}
+	\item TF-IDF with linear and non-linear classical classifiers
+	\item Deep sequential models (CNN/LSTM variants)
+	\item Transformer models such as BERT/DeBERTa
+	\item Ensemble, zero-shot, and watermarking-based detection methods
+\end{itemize}
+
+\section{Research Gaps and Motivation}
+
+Motivating gaps:
+\begin{itemize}
+	\item Need for consistent comparisons across classical and transformer pipelines
+	\item Need to balance deployment cost and predictive performance
+	\item Need for transparent, reproducible metadata (dataset, model, and app logic)
+\end{itemize}
+
+\section{Dataset Analysis}
+
+\subsection{Verified Dataset Metadata (Current Workspace)}
+
+All values below were verified from local CSV files under \texttt{datasets/}.
+
+\begin{table}[H]
+\centering
+\caption{Local Dataset Files and Class Distribution}
+\begin{tabular}{lccc}
+\toprule
+\textbf{File} & \textbf{Rows} & \textbf{Human (0)} & \textbf{AI (1)} \\
+\midrule
+dataset\_2.csv & 20000 & 12079 & 7921 \\
+dataset\_3.csv & 20000 & 11945 & 8055 \\
+dataset\_4.csv & 20000 & 12026 & 7974 \\
+dataset\_5.csv & 20000 & 12050 & 7950 \\
+test\_dataset.csv & 5000 & 3000 & 2000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dataset Usage in Source Notebooks}
+
+\begin{itemize}
+	\item \textbf{SVM notebook}: uses \texttt{dataset\_2.csv}
+	\item \textbf{XGBoost notebook}: uses \texttt{dataset\_3.csv}
+	\item \textbf{BERT fine-tuning notebook}: currently points to an external Colab path (\texttt{/content/drive/.../sub\_dataset\_50k\_60\_40.csv}) and is not yet switched to local \texttt{datasets/} files
+\end{itemize}
+
+\section{Methodology and Approach}
+
+\subsection{Trained Artifact Metadata (Verified)}
+
+\begin{itemize}
+	\item \textbf{SVM model}: class \texttt{SVC}, kernel \texttt{linear}, probability enabled
+	\item \textbf{SVM TF-IDF vectorizer}: \texttt{max\_features=5000}, vocabulary size 5000
+	\item \textbf{XGBoost model}: \texttt{n\_estimators=100}, \texttt{max\_depth=6}, \texttt{learning\_rate=0.1}
+	\item \textbf{XGBoost TF-IDF vectorizer}: \texttt{max\_features=5000}, vocabulary size 5000
+	\item \textbf{BERT models}: folders \texttt{BERT/} and \texttt{BERT\_2/}, each with \texttt{BertForSequenceClassification}, hidden size 768, 12 layers
+\end{itemize}
+
+\subsection{Current Application Logic (Verified from app.py)}
+
+The Streamlit application currently uses \textbf{four models}:
+\begin{itemize}
+	\item SVM probability
+	\item XGBoost probability
+	\item BERT 1 probability
+	\item BERT 2 probability
+\end{itemize}
+
+It then converts probabilities to binary labels using threshold 0.70, computes votes, and applies strict rule:
+
+\[
+\text{final\_pred} = \mathbb{1}[\text{votes} > 3]
+\]
+
+This means only unanimous 4/4 AI votes are labeled AI.
+
+\section{Experimental Results and Analysis}
+
+\subsection{What Is Verified vs Reported}
+
+This audit did \textbf{not} run training or inference benchmarks. Therefore:
+\begin{itemize}
+	\item Dataset/model/app metadata above are verified from files.
+	\item Performance metrics below are \textbf{reported values} from existing project documents/slides and are not re-evaluated in this static audit.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Reported Metrics in Existing Project Slides/Report (Not Re-run Here)}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+TF-IDF + SVM & 0.988 & 0.994 & 0.976 & 0.985 \\
+TF-IDF + XGBoost & 0.978 & 0.984 & 0.958 & 0.971 \\
+Fine-tuned BERT & \textgreater{}0.99 & - & - & - \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Important Reproducibility Note}
+
+Loading sklearn pickles in the current environment shows a version warning (artifacts saved with sklearn 1.6.1, current runtime 1.8.0). For strict reproducibility of old metrics, use the original training environment.
+
+\section{Conclusion}
+
+The current workspace metadata is consistent with a four-model deployed detector and multiple locally sampled datasets. SVM and XGBoost training notebooks are aligned with dataset\_2 and dataset\_3 respectively, while the BERT notebook still requires path update to local datasets for full local reproducibility. Reported performance numbers should be treated as previously documented results unless re-benchmarked in the current environment.
+
+\vspace{1em}
+\noindent\textbf{Future Work}
+\begin{itemize}
+	\item Update BERT notebook path from Colab drive to local \texttt{datasets/}
+	\item Re-run a unified benchmark on \texttt{test\_dataset.csv}
+	\item Add per-dataset result tables (dataset\_2 to dataset\_5)
+	\item Freeze dependency versions for reproducibility
+\end{itemize}
+
+\end{document}

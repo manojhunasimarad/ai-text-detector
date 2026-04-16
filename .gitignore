@@ -1,15 +1,17 @@
-# Virtual environment
 .venv/
-
-# Python cache
 __pycache__/
 *.pyc
-
-# Jupyter
-.ipynb_checkpoints/
-
-# OS files
 .DS_Store
-
-# Generated figures
-report/figures/*.png
+*.egg-info/
+dist/
+build/
+.env
+.streamlit/
+*.pkl
+*.safetensors
+docs/datasets/
+datasets/
+*.docx
+*.pptx
+*.pdf
+~$*
